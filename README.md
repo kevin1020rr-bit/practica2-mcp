@@ -13,11 +13,11 @@ El servidor inspeccionado es `@modelcontextprotocol/server-filesystem`, con acce
 
 Entorno de trabajo:
 
-- Sistema operativo: **[COMPLETAR]**
-- Node.js: **[COMPLETAR: salida de `node --version`]**
-- MCP Inspector: **[COMPLETAR: versión que muestra su interfaz]**
-- Servidor `@modelcontextprotocol/server-filesystem`: **[COMPLETAR: versión; aparece en `serverInfo` de la respuesta a `initialize`, o en `npm view @modelcontextprotocol/server-filesystem version`]**
-- Navegador: **[COMPLETAR]**
+- Sistema operativo: Windows 11 (con PowerShell)
+- Node.js: `v24.16.0`
+- MCP Inspector: `v2.13.0`
+- Servidor `@modelcontextprotocol/server-filesystem`: `2.4.3` (`secure-filesystem-server`)
+- Navegador: Navegador integrado (Chromium)
 
 ## 2. Requisitos y reproducción
 
@@ -47,14 +47,14 @@ node --version
 
 ### Inicialización (mensaje `INITIALIZE`)
 
-- Versión del protocolo propuesta por el cliente (Inspector): **[COMPLETAR]**
-- Versión del protocolo aceptada por el servidor: **[COMPLETAR]**
-- `serverInfo` (nombre y versión): **[COMPLETAR]**
-- Capacidades declaradas por el servidor: **[COMPLETAR]**
-- Capacidades declaradas por el cliente (Inspector): **[COMPLETAR]**
-- Mensaje que va en dirección contraria (servidor → cliente): **[COMPLETAR: método]**
-- Número de herramientas que ofrece el servidor (pestaña *Tools*): **[COMPLETAR]**
-- Segunda herramienta que ejecuté y qué observé: **[COMPLETAR]**
+- Versión del protocolo propuesta por el cliente (Inspector): `2025-11-25`
+- Versión del protocolo aceptada por el servidor: `2025-11-25`
+- `serverInfo` (nombre y versión): `secure-filesystem-server` `2.4.3`
+- Capacidades declaradas por el servidor: `tools` (`listChanged: true`) y `resources` (`listChanged: true`)
+- Capacidades declaradas por el cliente (Inspector): `sampling`, `elicitation` (`form`, `url`), `roots` (`listChanged: true`), `tasks` y `extensions` (`tasks`, `ui`, `skills`)
+- Mensaje que va en dirección contraria (servidor → cliente): `roots/list` (el servidor solicita al cliente sus carpetas raíz; el Inspector respondió `{"roots": []}`)
+- Número de herramientas que ofrece el servidor (pestaña *Tools*): 16 herramientas (`Tools (16)`)
+- Segunda herramienta que ejecuté y qué observé: `read_text_file` con `path: "datos/calificaciones.csv"`; devolvió las 5 líneas del archivo CSV (`matricula,nombre,parcial1,parcial2,parcial3` y los 4 alumnos) en `51 ms` (`OK`).
 
 ### Mensajes en orden cronológico
 
@@ -62,12 +62,14 @@ Tomados de [`salida/historial_inspector.json`](salida/historial_inspector.json),
 
 | # | Dirección | Método | Tipo (solicitud / notificación) |
 |---|---|---|---|
-| 1 | **[COMPLETAR]** | `initialize` | **[COMPLETAR]** |
-| 2 | **[COMPLETAR]** | **[COMPLETAR]** | **[COMPLETAR]** |
-| 3 | **[COMPLETAR]** | **[COMPLETAR]** | **[COMPLETAR]** |
-| 4 | **[COMPLETAR]** | `tools/list` | **[COMPLETAR]** |
-| 5 | **[COMPLETAR]** | `tools/call` (`list_directory`) | **[COMPLETAR]** |
-| … | **[COMPLETAR: agrega todas las filas del historial, mínimo 7 mensajes]** | | |
+| 1 | Cliente → Servidor | `initialize` | Solicitud |
+| 2 | Cliente → Servidor | `notifications/initialized` | Notificación |
+| 3 | Cliente → Servidor | `resources/list` | Solicitud |
+| 4 | Cliente → Servidor | `tools/list` | Solicitud |
+| 5 | Cliente → Servidor | `resources/templates/list` | Solicitud |
+| 6 | Servidor → Cliente | `roots/list` | Solicitud |
+| 7 | Cliente → Servidor | `tools/call` (`list_directory`) | Solicitud |
+| 8 | Cliente → Servidor | `tools/call` (`read_text_file`) | Solicitud |
 
 ### Capturas
 
