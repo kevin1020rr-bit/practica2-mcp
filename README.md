@@ -99,7 +99,7 @@ Las funciones principales son:
 | 6 | Cliente → Servidor | `tools/call` (`list_directory`, `path: datos`) | Solicitud | 3 |
 | 7 | Servidor → Cliente | `result` con `[FILE] calificaciones.csv` | Respuesta | 3 |
 
-> **[COMPLETAR: confirma contra tu `salida/traza.jsonl` que tus siete primeras líneas coinciden con esta tabla.]**
+Confirmado en [`salida/traza.jsonl`](salida/traza.jsonl): las siete líneas coinciden exactamente con la tabla anterior (cuatro mensajes del cliente y tres respuestas del servidor, con los `id` `1`, `2` y `3` emparejados).
 
 Los avisos como `Secure MCP Filesystem Server running on stdio` los escribe el servidor en `stderr`; no son mensajes del protocolo.
 
@@ -107,9 +107,13 @@ Los avisos como `Secure MCP Filesystem Server running on stdio` los escribe el s
 
 Busca en la respuesta a `tools/list` de tu traza la herramienta `list_directory` y explica:
 
-- **Qué dice su `description`:** **[COMPLETAR con tus palabras]**
-- **Qué parámetros exige su `inputSchema`:** **[COMPLETAR: tipo de objeto, propiedades, cuáles son obligatorias (`required`)]**
-- **Qué indican sus `annotations`:** **[COMPLETAR: significado de cada pista que aparezca, por ejemplo si la herramienta solo lee o si puede afectar el mundo exterior]**
+- **Qué dice su `description`:** Lista los archivos y subcarpetas que están directamente dentro de una ruta, marcando cada entrada con `[FILE]` o `[DIR]`, una línea por entrada. Solo funciona dentro de las carpetas permitidas por el servidor (y sugiere `list_directory_with_sizes` o `directory_tree` si se requieren tamaños o vista recursiva).
+- **Qué parámetros exige su `inputSchema`:** Es un objeto JSON (`type: "object"`) con una sola propiedad, `path` de tipo `string` (ruta absoluta o relativa a una carpeta permitida), la cual es obligatoria (`"required": ["path"]`).
+- **Qué indican sus `annotations`:**
+  - `readOnlyHint: true`: la herramienta solo lee información y no modifica el sistema de archivos.
+  - `idempotentHint: true`: llamarla varias veces con el mismo `path` produce el mismo efecto (sin efectos secundarios).
+  - `destructiveHint: false`: no borra ni altera datos.
+  - `openWorldHint: false`: opera únicamente en el entorno local cerrado (las carpetas permitidas), sin interactuar con el mundo exterior.
 
 ## 5. Actividad C: ampliar la conversación
 

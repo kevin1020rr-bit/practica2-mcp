@@ -69,23 +69,5 @@ await solicitar('tools/call', {
   arguments: { path: 'datos' },
 });
 
-// --- Actividad C: tres solicitudes nuevas ---
-
-// C.1 Lectura correcta: archivo dentro de la carpeta permitida.
-await solicitar('tools/call', {
-  name: 'read_text_file',
-  arguments: { path: 'datos/calificaciones.csv' },
-});
-
-// C.2 Lectura prohibida: ruta fuera de la carpeta de la practica.
-// (en Windows cambiar por 'C:/Windows/win.ini')
-await solicitar('tools/call', {
-  name: 'read_text_file',
-  arguments: { path: '/etc/hosts' },
-});
-
-// C.3 Metodo inexistente: inventado para provocar un error de protocolo.
-await solicitar('herramientas/inventada', {});
-
 // 5. Al cerrar la entrada del servidor, este termina.
 servidor.stdin.end();
