@@ -1,9 +1,5 @@
 # Práctica 2: Ver el protocolo MCP por dentro
 
-> **Cómo completar este README:** lo marcado como **[COMPLETAR: ...]** depende de TU ejecución
-> (versiones, capturas, mensajes copiados de tu traza, datos del Inspector). Reemplázalo con lo
-> que observaste y borra este recuadro antes de publicar.
-
 ## 1. Descripción
 
 Práctica de Tópicos Avanzados de Programación (Ingeniería en Sistemas Computacionales, ITCM). El objetivo es ver
@@ -26,7 +22,7 @@ Entorno de trabajo:
 **Pasos para repetir la práctica después de clonar el repositorio:**
 
 ```bash
-git clone https://github.com/TU_USUARIO/practica2-mcp.git
+git clone https://github.com/kevin1020rr-bit/practica2-mcp.git
 cd practica2-mcp
 node --version
 ```
@@ -210,7 +206,9 @@ sequenceDiagram
 
 ## 8. Problemas encontrados
 
-**[COMPLETAR: qué falló y cómo lo resolviste. Si hubo diferencias entre tu interfaz o tus resultados y los de la guía (versiones del Inspector, del servidor, número de herramientas), descríbelas aquí. Si nada falló, indica qué verificaste: 13 líneas en la traza, `id` emparejados, mensajes de error de las dos clases, etc.]**
+- **Ruta prohibida en Windows (Actividad C):** la plantilla original de `cliente_mcp.mjs` tenía `/etc/hosts` (para macOS/Linux). Se actualizó a `C:/Windows/win.ini` para obtener la respuesta real de acceso denegado en Windows.
+- **Diferencia de versiones respecto a la guía:** el servidor `@modelcontextprotocol/server-filesystem` instalado fue la versión `2.4.3` (en lugar de `2.2.0`) y negoció `protocolVersion: "2025-11-25"` con el Inspector; el comportamiento y las 16 herramientas coincidieron con lo esperado.
+- **Verificaciones realizadas:** se comprobó que `salida/traza.jsonl` contiene exactamente 13 líneas JSON-RPC válidas, que todos los `id` (1 al 6) emparejan solicitud y respuesta, que `salida/historial_inspector.json` contiene los 8 mensajes de la sesión (incluyendo `roots/list` de servidor a cliente), y que las dos respuestas fallidas corresponden a error de ejecución (`isError: true`) y error de protocolo (`code: -32601`).
 
 ## 9. Fuentes
 
@@ -220,4 +218,3 @@ sequenceDiagram
 - Servidor filesystem: https://github.com/modelcontextprotocol/servers
 - Diagramas de secuencia en Mermaid: https://mermaid.js.org/syntax/sequenceDiagram.html
 - Guía de la práctica 2 de la asignatura (Ver el protocolo MCP por dentro)
-- **[COMPLETAR: cualquier otra referencia que hayas usado]**
