@@ -126,10 +126,10 @@ await solicitar('tools/call', {
   arguments: { path: 'datos/calificaciones.csv' },
 });
 
-// C.2 Lectura prohibida: ruta fuera de la carpeta de la practica.
+// C.2 Lectura prohibida: ruta fuera de la carpeta de la practica (Windows).
 await solicitar('tools/call', {
   name: 'read_text_file',
-  arguments: { path: '/etc/hosts' }, // en Windows: 'C:/Windows/win.ini'
+  arguments: { path: 'C:/Windows/win.ini' },
 });
 
 // C.3 Metodo inexistente: inventado para provocar un error de protocolo.
@@ -143,13 +143,13 @@ La traza final (`salida/traza.jsonl`) tiene **13 mensajes**. La solicitud C.1 de
 Lectura prohibida (id 5):
 
 ```json
-[COMPLETAR: pega aquí la línea 11 de tu salida/traza.jsonl]
+{"direccion":"SERVIDOR -> CLIENTE","mensaje":{"result":{"content":[{"type":"text","text":"Access denied - path outside allowed directories: C:\\Windows\\win.ini not in C:\\Users\\kevin\\OneDrive\\Escritorio\\Practicas TAP\\Unidad 2\\Unidad 2 Practica 4\\practica2-mcp"}],"isError":true},"jsonrpc":"2.0","id":5}}
 ```
 
 Método inexistente (id 6):
 
 ```json
-[COMPLETAR: pega aquí la línea 13 de tu salida/traza.jsonl]
+{"direccion":"SERVIDOR -> CLIENTE","mensaje":{"jsonrpc":"2.0","id":6,"error":{"code":-32601,"message":"Method not found"}}}
 ```
 
 ### ¿En qué se diferencian?
@@ -157,7 +157,7 @@ Método inexistente (id 6):
 - **Lectura prohibida → error de ejecución de la herramienta.** El servidor sí entendió la solicitud e invocó `read_text_file`; la herramienta falló al hacer su trabajo porque la ruta está fuera de las carpetas permitidas. La respuesta trae un `result` normal (con `content` y el mensaje de acceso denegado) marcado con `"isError": true`. No trae el campo `error`.
 - **Método inexistente → error de protocolo.** El mensaje no se pudo atender porque `herramientas/inventada` no existe. La respuesta no trae `result`, sino un campo `error` con `code` y `message`.
 
-En ambos casos el `id` de la respuesta coincide con el de la solicitud, que es lo que permite emparejarlas. **[COMPLETAR: confirma con tus propias respuestas el `code` y el `message` del error de protocolo y el texto exacto del error de ejecución.]**
+En ambos casos el `id` de la respuesta coincide con el de la solicitud (`5` y `6`), que es lo que permite emparejarlas: en el error de ejecución de herramienta el texto exacto fue `"Access denied - path outside allowed directories: ..."`, mientras que en el error de protocolo el servidor devolvió `code: -32601` y `message: "Method not found"`.
 
 ## 6. Actividad D: comparar dos clientes
 
