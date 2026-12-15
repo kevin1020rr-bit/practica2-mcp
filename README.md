@@ -163,22 +163,22 @@ En ambos casos el `id` de la respuesta coincide con el de la solicitud (`5` y `6
 
 | | Inspector | Cliente mínimo |
 |---|---|---|
-| Nombre y versión del cliente (`clientInfo`) | **[COMPLETAR]** | `cliente-minimo` 1.0.0 |
-| Versión del protocolo que propuso el cliente | **[COMPLETAR]** | `2025-06-18` |
-| Versión del protocolo que respondió el servidor | **[COMPLETAR]** | **[COMPLETAR: de tu traza]** |
-| Capacidades que declaró el cliente | **[COMPLETAR]** | Ninguna (`capabilities: {}`) |
-| ¿El servidor envió una solicitud al cliente? ¿Cuál? | **[COMPLETAR]** | No (en la traza solo hay respuestas del servidor) |
+| Nombre y versión del cliente (`clientInfo`) | `mcp-inspector` 2.13.0 | `cliente-minimo` 1.0.0 |
+| Versión del protocolo que propuso el cliente | `2025-11-25` | `2025-06-18` |
+| Versión del protocolo que respondió el servidor | `2025-11-25` | `2025-06-18` |
+| Capacidades que declaró el cliente | `sampling`, `elicitation`, `roots`, `tasks`, `extensions` | Ninguna (`capabilities: {}`) |
+| ¿El servidor envió una solicitud al cliente? ¿Cuál? | Sí: `roots/list` | No (en la traza solo hay respuestas del servidor) |
 
 ### ¿Por qué el servidor se comportó distinto con cada cliente?
 
-**[COMPLETAR con tus palabras, apoyándote en tu historial.]** Punto de partida: cada lado declara en `initialize` qué partes opcionales soporta, y ningún lado debe usar una capacidad que el otro no declaró. El Inspector declara capacidades de cliente, por lo que el servidor puede pedirle cosas (revisa si en tu historial aparece un mensaje del servidor al cliente y cuál es). El cliente mínimo declara `capabilities: {}`, así que el servidor no tiene nada que pedirle y se limita a responder. Verifica también el aviso que el servidor escribe en `stderr` cuando ejecutas el cliente mínimo.
+En el mensaje `initialize`, cada lado declara qué capacidades soporta y ninguno debe usar una capacidad que el otro no declaró. El Inspector declaró `roots` (`listChanged: true`), por lo que el servidor le envió la solicitud `roots/list` para preguntarle qué carpetas raíz ofrecía. En cambio, el cliente mínimo declaró `capabilities: {}`, así que el servidor no pudo pedirle `roots/list` y, como avisó en `stderr` (`Client does not support MCP Roots, using allowed directories set from server args`), usó directamente la carpeta pasada por línea de comandos (`.`).
 
 ### Experimento: versión de protocolo inexistente
 
 Se cambió temporalmente `protocolVersion` a `'1999-01-01'` y se ejecutó el cliente.
 
-- Versión que respondió el servidor: **[COMPLETAR: cópiala de tu traza]**
-- Interpretación: **[COMPLETAR: qué hace el servidor cuando el cliente propone una versión que no soporta]**
+- Versión que respondió el servidor: `2025-11-25`
+- Interpretación: cuando el cliente propone una versión de protocolo que el servidor no soporta, el servidor no rechaza la conexión con error sino que responde con su versión soportada más reciente (`2025-11-25`) para negociar la compatibilidad.
 - Después se restauró `'2025-06-18'` y se volvió a ejecutar el cliente, para que `salida/traza.jsonl` quedara como en la actividad C.
 
 ## 7. Actividad E: diagrama de secuencia de la sesión
